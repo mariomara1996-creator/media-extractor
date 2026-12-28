@@ -1,0 +1,10 @@
+MEDIA EXTRACTOR (Linux 64-bit: Ubuntu, Debian, Fedora, Mint e të ngjashme)
+
+1. Hap arkivin .tar.gz dhe nis nga terminali: ./nis.sh
+   Duhen python3 dhe curl. Në Ubuntu ose Debian: sudo apt install python3 curl
+2. Aplikacioni hapet në shfletues. Kliko "Instalo mjetet" (rreth 145 MB, vetëm një herë).
+3. Ngjit linkun, zgjidh formatin, shkarko.
+
+Për telefon: kliko "Ndize" te "Përdore nga telefoni ose tableti".
+Skedarët ruhen te Downloads/Media Extractor.
+Shkarko vetëm përmbajtje që e ke tënden ose ke leje ta përdorësh.

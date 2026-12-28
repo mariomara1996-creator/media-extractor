@@ -1,0 +1,13 @@
+MEDIA EXTRACTOR (Windows 10 ose 11, 64-bit)
+
+1. Kliko me të djathtën mbi skedarin .zip > Extract All.
+2. Hap dosjen dhe kliko dy herë "Media Extractor.cmd".
+3. Nëse Windows shfaq një paralajmërim, kjo ndodh sepse aplikacioni nuk është i nënshkruar.
+   Vazhdo vetëm nëse i beson atij që ta dërgoi: More info > Run anyway.
+4. Aplikacioni hapet në shfletues. Kliko "Instalo mjetet" (rreth 280 MB, vetëm një herë).
+5. Ngjit linkun, zgjidh formatin, shkarko.
+
+Për telefon: kliko "Ndize" te "Përdore nga telefoni ose tableti".
+Nëse Windows Firewall pyet, lejo vetëm "Private networks".
+Skedarët ruhen te Downloads\Media Extractor.
+Shkarko vetëm përmbajtje që e ke tënden ose ke leje ta përdorësh.

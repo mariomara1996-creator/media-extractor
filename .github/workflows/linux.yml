@@ -1,0 +1,35 @@
+# Provon paketën në një Linux të vërtetë: nis aplikacionin, instalon mjetet, konverton një skedar.
+name: Linux
+on: [push, workflow_dispatch]
+permissions:
+  contents: read
+jobs:
+  prova:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, ubuntu-24.04-arm]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - name: Paketa hapet, niset dhe instalon mjetet
+        run: |
+          set -euo pipefail
+          tar xzf dist/Media-Extractor-Linux.tar.gz
+          ./media-extractor/nis.sh --no-open
+          U=http://127.0.0.1:8765
+          curl -sf --retry 20 --retry-connrefused --retry-delay 1 $U/api/state | grep -q media-extractor
+          post() { curl -sf -H 'Content-Type: application/json' -d "$2" "$U/api/$1"; }
+          instalo() {
+            post "$1" "$2"; sleep 3
+            for i in $(seq 1 200); do curl -sf $U/api/state | jq -e '.setup.running | not' >/dev/null && break; sleep 2; done
+            curl -sf $U/api/state | jq -e '.setup.error == "" and (.missing | length) == 0'
+          }
+          instalo setup '{}'
+          instalo web '{"install":true}'
+          B="$HOME/.local/share/media-extractor/bin"
+          "$B/yt-dlp" --version; "$B/deno" --version; "$B/cloudflared" --version
+          "$B/ffmpeg" -v error -f lavfi -i sine=440:d=2 -c:a libmp3lame prova.mp3
+          "$B/ffprobe" -v error -show_entries stream=codec_name -of csv=p=0 prova.mp3 | grep mp3
+          post quit '{}'

@@ -1,0 +1,11 @@
+<!DOCTYPE html>
+<html lang="sq"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Nga link në audio ose video</title>
+<style>:root{color-scheme:light dark;--bg:#eef1ee;--p:#fbfcfa;--i:#17211c;--a:#0b6b4f;--o:#fff;--l:#cdd6cf;--b:#a92f1d}
+@media(prefers-color-scheme:dark){:root{--bg:#111714;--p:#1a221e;--i:#e7eee9;--a:#5fd0a5;--o:#08241a;--l:#334039;--b:#ff9a86}}
+body{margin:0;background:var(--bg);color:var(--i);font:17px/1.5 "Avenir Next",system-ui,sans-serif}form{max-width:360px;margin:0 auto;padding:64px 20px;display:grid;gap:14px}
+h1{font-size:26px;margin:0}input,button{font:inherit;padding:14px;border-radius:10px;box-sizing:border-box;width:100%}input{font-size:26px;letter-spacing:.08em;text-transform:uppercase;text-align:center;background:var(--p);color:inherit;border:1px solid var(--l)}
+button{background:var(--a);color:var(--o);border:0;font-weight:600}p{margin:0;color:var(--b)}</style></head>
+<body><form><h1>Shkruaj kodin e hyrjes</h1><input id="pin" aria-label="Kodi i hyrjes" autocapitalize="characters" spellcheck="false" maxlength="16" autocomplete="off" required autofocus><button>Hyr</button><p role="alert"></p></form>
+<script>document.forms[0].onsubmit=async e=>{e.preventDefault();const m=document.querySelector("p");m.textContent="";
+try{const r=await fetch("/api/pin",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({pin:document.getElementById("pin").value})});
+if(r.ok)location.reload();else m.textContent=(await r.json()).error}catch{m.textContent="Kompjuteri nuk përgjigjet."}}</script></body></html>

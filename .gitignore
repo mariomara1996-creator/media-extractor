@@ -1,0 +1,6 @@
+bin/
+web.json
+web-files/
+log.txt
+__pycache__/
+.DS_Store

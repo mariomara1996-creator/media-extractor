@@ -1,0 +1,36 @@
+# Provon paketën në një Windows të vërtetë: instalon mjetet, nis aplikacionin, konverton një skedar.
+name: Windows
+on: [push, workflow_dispatch]
+permissions:
+  contents: read
+jobs:
+  prova:
+    runs-on: windows-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - name: Paketa hapet, niset dhe instalon mjetet
+        shell: powershell
+        run: |
+          $ErrorActionPreference = 'Stop'
+          Expand-Archive dist\Media-Extractor-Windows.zip paketa
+          $App = 'paketa\Media Extractor\app'
+          # Python shkarkohet këtu, sepse start.ps1 pret që përdoruesi të shtypë Enter
+          $env:MX_HOME = Join-Path $env:LOCALAPPDATA 'Media Extractor'
+          New-Item -ItemType Directory -Force $env:MX_HOME | Out-Null
+          $Url = [regex]::Match((Get-Content -Raw "$App\start.ps1"), "https://www\.python\.org[^']+").Value
+          curl.exe -fsSL -o python.zip $Url
+          Expand-Archive python.zip (Join-Path $env:MX_HOME 'python')
+          & "$App\start.ps1"
+          $U = 'http://127.0.0.1:8765'
+          for ($i = 0; $i -lt 30; $i++) { try { $S = Invoke-RestMethod "$U/api/state"; break } catch { Start-Sleep 1 } }
+          if ($S.app -ne 'media-extractor') { throw 'Aplikacioni nuk u nis' }
+          Invoke-RestMethod "$U/api/setup" -Method Post -ContentType 'application/json' -Body '{}' | Out-Null
+          for ($i = 0; $i -lt 200; $i++) { Start-Sleep 2; $S = Invoke-RestMethod "$U/api/state"; if (-not $S.setup.running) { break } }
+          if ($S.setup.error -or $S.missing.Count) { throw "Mjetet: $($S.setup.error) $($S.missing)" }
+          $B = Join-Path $env:MX_HOME 'bin'
+          & "$B\yt-dlp.exe" --version
+          & "$B\ffmpeg.exe" -v error -f lavfi -i sine=440:d=2 -c:a libmp3lame prova.mp3
+          & "$B\ffprobe.exe" -v error -show_entries stream=codec_name -of csv=p=0 prova.mp3
+          if ($LASTEXITCODE -ne 0) { throw 'Konvertimi' }
+          Invoke-RestMethod "$U/api/quit" -Method Post -ContentType 'application/json' -Body '{}' | Out-Null

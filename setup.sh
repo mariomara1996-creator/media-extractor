@@ -16,7 +16,7 @@ else
 fi
 UPDATE="${1:-}"
 need() { [ "$UPDATE" = "--update" ] || [ ! -x "bin/$1" ]; }
-get()  { curl -fL --proto '=https' --retry 3 --progress-bar -o "$2" "$1"; }
+get()  { curl -fL --proto '=https' --retry 4 --retry-delay 3 --retry-all-errors --progress-bar -o "$2" "$1"; }
 sha()  { if command -v sha256sum >/dev/null; then sha256sum "$1"; else shasum -a 256 "$1"; fi | cut -d' ' -f1; }
 check() { # skedari, hash-i i pritur
   [ -n "$2" ] && [ "$(sha "$1")" = "$2" ] || { echo "Checksum i gabuar: $1" >&2; exit 1; }

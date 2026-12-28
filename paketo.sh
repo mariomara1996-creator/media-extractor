@@ -92,5 +92,5 @@ rm -f "dist/Media Extractor Windows.zip"
 L="$W/linux/media-extractor"
 mkdir -p "$L/app/static"
 cp server.py setup.sh "$L/app/"; cp static/*.html "$L/app/static/"; cp linux/nis.sh linux/Lexo.txt "$L/"
-COPYFILE_DISABLE=1 tar --uid 0 --gid 0 --uname root --gname root -czf "dist/Media Extractor Linux.tar.gz" -C "$W/linux" media-extractor
+COPYFILE_DISABLE=1 tar --no-xattrs --uid 0 --gid 0 --uname root --gname root -czf "dist/Media Extractor Linux.tar.gz" -C "$W/linux" media-extractor
 echo "Gati: dist/"

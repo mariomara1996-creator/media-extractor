@@ -43,8 +43,9 @@ ObjC.import("AppKit");
 function run(a) {
   const n = 1024, r = $.NSBitmapImageRep.alloc.initWithBitmapDataPlanesPixelsWidePixelsHighBitsPerSampleSamplesPerPixelHasAlphaIsPlanarColorSpaceNameBytesPerRowBitsPerPixel(null, n, n, 8, 4, true, false, $.NSDeviceRGBColorSpace, 0, 0);
   $.NSGraphicsContext.setCurrentContext($.NSGraphicsContext.graphicsContextWithBitmapImageRep(r));
-  $.NSColor.colorWithSRGBRedGreenBlueAlpha(.043, .42, .31, 1).setFill;
-  $.NSBezierPath.bezierPathWithRoundedRectXRadiusYRadius($.NSMakeRect(100, 100, 824, 824), 185, 185).fill;
+  const c = (r, g, b) => $.NSColor.colorWithSRGBRedGreenBlueAlpha(r, g, b, 1);
+  $.NSGradient.alloc.initWithStartingColorEndingColor(c(.631, 0, 1), c(.851, .102, .659))
+    .drawInBezierPathAngle($.NSBezierPath.bezierPathWithRoundedRectXRadiusYRadius($.NSMakeRect(100, 100, 824, 824), 185, 185), -45);
   $.NSColor.whiteColor.setFill;
   const p = $.NSBezierPath.bezierPath;
   [[452,760],[572,760],[572,540],[700,540],[512,350],[324,540],[452,540]].forEach(([x, y], i) => i ? p.lineToPoint($.NSMakePoint(x, y)) : p.moveToPoint($.NSMakePoint(x, y)));
